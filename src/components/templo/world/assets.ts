@@ -5,6 +5,8 @@
 export const DIORAMA: Record<string, { w: number; h: number }> = {
   "abside": { w: 965, h: 1481 },
   "apolo": { w: 559, h: 1485 },
+  "arco-fundo": { w: 990, h: 1483 },
+  "blocos": { w: 1800, h: 420 },
   "ciprestes": { w: 573, h: 1477 },
   "coluna-a": { w: 339, h: 1479 },
   "coluna-b": { w: 323, h: 1482 },

@@ -54,7 +54,7 @@ function layout() {
   // acantos só nos cantos de baixo, para não cobrir o índice dos capítulos nem o meio do KOLOSQUE
   P.push({ name: "folhagem-baixa", cut: "acantos", x: -8.4, y: -0.35, z: 7.6, h: 1.5, sway: 0.05 });
   P.push({ name: "folhagem-baixa", cut: "acantos", x: 9.2, y: -0.4, z: 8.2, h: 1.4, flip: true, sway: 0.05 });
-  P.push({ cut: "blocos", x: -10.5, y: 0, z: 2.5, h: 1.5 });
+  P.push({ name: "blocos", cut: "blocos", x: -10.5, y: 0, z: 2.5, h: 1.5 });
   P.push({ cut: "fragmentos", x: 9.8, y: 0, z: 3.5, h: 0.8 });
   torch(-6.2, 0, -1.5, 2.6);
   torch(6.2, 0, -1.5, 2.6);
@@ -106,7 +106,7 @@ function layout() {
     P.push({ name: "dossel", paint: "sebe", seed: Math.abs(z), x: -7.6, y: UP, z, h: 8.6, rotY: Math.PI / 2, tint: 0.35 });
     P.push({ name: "dossel", paint: "sebe", seed: Math.abs(z) + 1, x: 7.6, y: UP, z, h: 8.6, rotY: -Math.PI / 2, tint: 0.35 });
   }
-  P.push({ cut: "blocos", x: -3.0, y: UP, z: -37, h: 0.9 });
+  P.push({ name: "blocos", cut: "blocos", x: -3.2, y: UP, z: -37, h: 0.75 });
   P.push({ cut: "tambor", x: 3.2, y: UP, z: -53, h: 1.1 });
   P.push({ cut: "capitel", x: -3.1, y: UP, z: -69, h: 0.9 });
   P.push({ cut: "fragmentos", x: 2.9, y: UP, z: -85, h: 0.5 });
@@ -114,7 +114,12 @@ function layout() {
     torch(-3.3, UP, z, 2.2);
     torch(3.3, UP, z, 2.2);
   }
-  P.push({ name: "arco-fundo", paint: "arco", x: 0, y: UP, z: -96, h: 13, pass: true });
+  // o arco florido fecha o corredor; o muro da entrada continua dos dois lados dele (atrás das sebes, fora da vista)
+  const ARCH_H = 15;
+  const archHalf = (ARCH_H * (DIORAMA["arco-fundo"] ? DIORAMA["arco-fundo"].w / DIORAMA["arco-fundo"].h : 1500 / 1220)) / 2;
+  P.push({ name: "arco-fundo", paint: "arco", x: 0, y: UP, z: -96, h: ARCH_H, pass: true });
+  P.push({ name: "muro", paint: "muro", x: -(archHalf - 0.4 + wallW / 2), y: UP, z: -96.15, h: WALL });
+  P.push({ name: "muro", paint: "muro", x: archHalf - 0.4 + wallW / 2, y: UP, z: -96.15, h: WALL, flip: true });
 
   // ---------------------------------------------------------------- Biblioteca
   for (const z of [-111, -131]) {
