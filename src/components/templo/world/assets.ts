@@ -12,6 +12,8 @@ export const DIORAMA: Record<string, { w: number; h: number }> = {
   "coluna-b": { w: 323, h: 1482 },
   "escadaria": { w: 1400, h: 452 },
   "flores-1": { w: 1503, h: 904 },
+  "flores-2": { w: 1482, h: 880 },
+  "flores-3": { w: 864, h: 1486 },
   "folhagem-baixa": { w: 1800, h: 411 },
   "lamparinas": { w: 1800, h: 579 },
   "muro": { w: 1774, h: 749 },

@@ -100,8 +100,10 @@ function layout() {
     P.push({ name, paint: "coluna", seed: i, x: -4.6, y: UP, z, h: 10.5 });
     P.push({ name, paint: "coluna", seed: i + 1, x: 4.6, y: UP, z, h: 10.5, flip: true });
     if (i % 2 === 0) {
-      P.push({ name: flor((i / 2) % 3 + 1), paint: "flores", seed: i, x: -5.4, y: UP, z: z + 1.4, h: 1.5, tint: 0.6, flip: i % 4 === 2 });
-      P.push({ name: flor(((i / 2) + 1) % 3 + 1), paint: "flores", seed: i + 7, x: 5.5, y: UP, z: z - 1.2, h: 1.3, tint: 0.6, flip: i % 4 === 0 });
+      const fl = flor((i / 2) % 3 + 1), fr = flor(((i / 2) + 1) % 3 + 1);
+      // a flores-3 é alta e estreita: sobe encostada na coluna
+      P.push({ name: fl, paint: "flores", seed: i, x: -5.4, y: UP, z: z + 1.4, h: fl === "flores-3" ? 2.6 : 1.5, tint: 0.6, flip: i % 4 === 2 });
+      P.push({ name: fr, paint: "flores", seed: i + 7, x: 5.5, y: UP, z: z - 1.2, h: fr === "flores-3" ? 2.4 : 1.3, tint: 0.6, flip: i % 4 === 0 });
     }
   }
   // as laterais do corredor: o mesmo muro da entrada, com as trepadeiras caindo do alto (um jardim murado)
