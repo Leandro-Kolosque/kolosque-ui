@@ -1,6 +1,6 @@
 // O diorama: um eixo só, do portal ao Apolo, com as camadas de gravura de pé ao longo de -z.
 //   Propileus  (z  +8 a -12)  acantos e ruínas na frente, braseiros, a escadaria, o portal com o muro dos dois lados e as musas
-//   Pinacoteca (z -14 a -96)  o corredor: pares de colunas a cada 8 m, sebes floridas dos lados, tochas e pétalas
+//   Pinacoteca (z -14 a -96)  o corredor: pares de colunas a cada 8 m, muros com trepadeiras dos lados, tochas e pétalas
 //   Biblioteca (z -100 a -142) paredes de nichos com rolos de papiro dos dois lados
 //   Ordens     (z -146 a -180) a abside com o Apolo no pedestal, nuvens aos pés e o facho de luz
 // Medidas em metros. O chão da frente fica em y = 0; do topo da escadaria em diante, em y = 1,2.
@@ -91,6 +91,8 @@ function layout() {
   both({ name: "ciprestes", paint: "cipreste", x: -34, y: 0, z: -38, h: 25, sway: 0.08 });
 
   // ---------------------------------------------------------------- Pinacoteca: o corredor
+  // flores-2 e flores-3 ainda podem não existir: enquanto isso a flores-1 ocupa o lugar delas
+  const flor = (n: number) => (DIORAMA[`flores-${n}`] ? `flores-${n}` : DIORAMA["flores-1"] ? "flores-1" : `flores-${n}`);
   for (let i = 0; i < 10; i++) {
     const z = -16 - i * 8;
     // enquanto a coluna gasta (coluna-b) não existe, a coluna-a ocupa os dois lugares
@@ -98,13 +100,20 @@ function layout() {
     P.push({ name, paint: "coluna", seed: i, x: -4.6, y: UP, z, h: 10.5 });
     P.push({ name, paint: "coluna", seed: i + 1, x: 4.6, y: UP, z, h: 10.5, flip: true });
     if (i % 2 === 0) {
-      P.push({ name: `flores-${(i / 2) % 3 + 1}`, paint: "flores", seed: i, x: -5.4, y: UP, z: z + 1.4, h: 1.5, tint: 0.85 });
-      P.push({ name: `flores-${((i / 2) + 1) % 3 + 1}`, paint: "flores", seed: i + 7, x: 5.5, y: UP, z: z - 1.2, h: 1.3, tint: 0.85, flip: true });
+      P.push({ name: flor((i / 2) % 3 + 1), paint: "flores", seed: i, x: -5.4, y: UP, z: z + 1.4, h: 1.5, tint: 0.6, flip: i % 4 === 2 });
+      P.push({ name: flor(((i / 2) + 1) % 3 + 1), paint: "flores", seed: i + 7, x: 5.5, y: UP, z: z - 1.2, h: 1.3, tint: 0.6, flip: i % 4 === 0 });
     }
   }
-  for (const z of [-28, -55, -82]) {
-    P.push({ name: "dossel", paint: "sebe", seed: Math.abs(z), x: -7.6, y: UP, z, h: 8.6, rotY: Math.PI / 2, tint: 0.35 });
-    P.push({ name: "dossel", paint: "sebe", seed: Math.abs(z) + 1, x: 7.6, y: UP, z, h: 8.6, rotY: -Math.PI / 2, tint: 0.35 });
+  // as laterais do corredor: o mesmo muro da entrada, com as trepadeiras caindo do alto (um jardim murado)
+  for (let k = 0; k * wallW < 84; k++) {
+    const z = -14 - wallW / 2 - k * wallW;
+    P.push({ name: "muro", paint: "muro", x: -7.6, y: UP, z, h: WALL, rotY: Math.PI / 2 });
+    P.push({ name: "muro", paint: "muro", x: 7.6, y: UP, z, h: WALL, rotY: -Math.PI / 2, flip: true });
+    for (const dz of [-wallW * 0.25, wallW * 0.25]) {
+      const h = k % 2 ? 2.4 : 2.0;
+      P.push({ name: "trepadeira", paint: "trepadeira", seed: k, x: -7.5, y: UP + WALL - h * 0.9, z: z + dz, h, rotY: Math.PI / 2, tint: 0.45, flip: dz > 0 });
+      P.push({ name: "trepadeira", paint: "trepadeira", seed: k + 5, x: 7.5, y: UP + WALL - h * 0.9, z: z - dz, h: 4.4 - h, rotY: -Math.PI / 2, tint: 0.45, flip: dz < 0 });
+    }
   }
   P.push({ name: "blocos", cut: "blocos", x: -3.2, y: UP, z: -37, h: 0.75 });
   P.push({ cut: "tambor", x: 3.2, y: UP, z: -53, h: 1.1 });
@@ -114,7 +123,7 @@ function layout() {
     torch(-3.3, UP, z, 2.2);
     torch(3.3, UP, z, 2.2);
   }
-  // o arco florido fecha o corredor; o muro da entrada continua dos dois lados dele (atrás das sebes, fora da vista)
+  // o arco florido fecha o corredor; o muro da entrada continua dos dois lados dele (atrás dos muros laterais, fora da vista)
   const ARCH_H = 15;
   const archHalf = (ARCH_H * (DIORAMA["arco-fundo"] ? DIORAMA["arco-fundo"].w / DIORAMA["arco-fundo"].h : 1500 / 1220)) / 2;
   P.push({ name: "arco-fundo", paint: "arco", x: 0, y: UP, z: -96, h: ARCH_H, pass: true });
